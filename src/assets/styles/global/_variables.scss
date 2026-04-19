@@ -1,0 +1,108 @@
+@use "sass:math";
+
+// @property --root-font-size {
+//   syntax: "<length>";
+//   inherits: false;
+//   initial-value: 16px;
+// }
+
+// ローカルフォントのNoto sans JPを優先して使用するためのフォントファイルを読み込む
+@font-face {
+  font-family: "Local Noto Sans JP";
+  src: local("Noto Sans JP");
+}
+
+:root {
+  /* inner */
+  --inner: min(1080px, 100%);
+  --inner-sp: min(500px, 100%);
+  --padding-inner: 20px;
+
+  /* z-index */
+  --z-index-header: 900;
+
+  /* color */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-gray: #f0f0f0;
+  --color-border-gray: #aaaaaf;
+  --color-accent: #408f95;
+  --color-primary: #234f5e;
+  --color-secondary: #00f;
+  --color-orange: #de8430;
+
+  /* font-weight */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* font-family */
+  // --base-font-family: "Local Noto Sans JP", "Noto Sans JP", sans-serif;
+  // --title-font-family: "Lato", sans-serif;
+
+  // 16pxを基準として、1pxあたりのremを計算
+  // --to-rem: calc(tan(atan2(1px, var(--root-font-size))) * 1rem);
+  // how to use
+  // font-size: calc(16 * var(--to-rem));
+
+  /* transition duration */
+  --duration: 0.3s;
+
+  /* header height */
+  // --header-height: 64px;
+
+  @media screen and (width >= 768px) {
+    // --header-height: 80px;
+  }
+}
+
+// 重なり順の定義
+$layer: (
+  // ローディング
+  loading: 300,
+  // ヘッダー
+  drawer-button: 70,
+  header: 60,
+  // ドロワー
+  drawer: 40,
+  // フッターナビ
+  bottom-fix-bottom: 30,
+  // フローティング
+  button: 30,
+  // サイド固定ボタン
+  side-button: 15,
+  // フッター
+  footer: 10,
+  //画像の上の文字
+  overlay-text: 10,
+  //前に表示する画像
+  overlay-image: 10,
+  //画像マスク
+  mask: 7,
+  //カード
+  card: 7,
+  default: 1,
+  // fv-コンテンツの疑似要素
+  fv-contents: -1,
+  // fvテキストのbg
+  fv-text-bg: -1,
+  // fvテキストのbg
+  z-index_-1: -1,
+  // fvコンテンツのbg
+  fv-contents-bg: -3,
+  // fv-bg
+  fv-bg: -4
+);
+$pc-inner: 1000; // pc版inner幅
+$pc-sidePadding: 40; // pc版サイドのpadding
+$pc-inner-sum: calc($pc-inner + $pc-sidePadding * 2);
+$pc-narrow-inner: 800; // 狭いinner幅
+$pc-narrow-inner-sum: calc($pc-narrow-inner + $pc-sidePadding * 2);
+$breakpoint: 768; // ブレイクポイント (pc版カンプとsp版カンプの境界)
+$sp-sidePadding: 20; // sp版サイドのpadding
+$pc-camp: 1440; // pc版のカンプサイズを入力
+$sp-camp: 390; // sp版のカンプサイズを入力
+$sp-inner: 500;
+$sp-inner-sum: calc($sp-inner + $sp-sidePadding * 2);
+$sm-breakpoint: 500; // small版ブレイクポイント

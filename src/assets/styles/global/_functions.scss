@@ -1,0 +1,42 @@
+@use "sass:math";
+@use "sass:map";
+@use "variables" as *;
+
+@function cal-clamp($min, $max, $min-view-port: 375, $max-view-port: 1440) {
+  $valiable-part: calc(($max - $min) / ($max-view-port - $min-view-port));
+  $constant: calc(($max - $max-view-port * $valiable-part) / 16);
+  $min-rem: calc($min / 16 * 1rem);
+  $max-rem: calc($max / 16 * 1rem);
+  $variable-rem: calc($constant * 1rem);
+  $variable-vw: calc(100 * $valiable-part * 1vw);
+
+  @return clamp($min-rem, $variable-rem + $variable-vw, $max-rem);
+}
+
+@function cal-clamp-pc($min, $max, $min-view-port: 768, $max-view-port: 1440) {
+  $valiable-part: calc(($max - $min) / ($max-view-port - $min-view-port));
+  $constant: calc(($max - $max-view-port * $valiable-part) / 16);
+  $min-rem: calc($min / 16 * 1rem);
+  $max-rem: calc($max / 16 * 1rem);
+  $variable-rem: calc($constant * 1rem);
+  $variable-vw: calc(100 * $valiable-part * 1vw);
+
+  @return clamp($min-rem, $variable-rem + $variable-vw, $max-rem);
+}
+
+// 要素単位指定 rem
+@function rm($arg) {
+  @return calc($arg / 16 * 1rem);
+}
+
+@function px($arg) {
+  @return calc($arg * 1px);
+}
+
+@function vw($arg) {
+  @return calc($arg / $pc-camp-width * 100vw);
+}
+
+@function vw-sp($arg) {
+  @return calc($arg / $sp-camp * 100vw);
+}

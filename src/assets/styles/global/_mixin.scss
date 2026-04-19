@@ -1,0 +1,34 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Z-index管理
+@mixin layer($name) {
+  z-index: map.get($layer, $name);
+}
+
+// =================================
+//  フォント情報の一括入力
+// =================================
+
+// Figma の時は、こちら ===============
+@mixin font($size: null, $weight: null, $height: null, $spacing: null) {
+  @if $size {
+    font-size: max(calc($size / 16 * 1rem), calc($size * 0.8px));
+
+    @include mq(sp) {
+      font-size: calc($size / 16 * 1rem);
+    }
+  }
+
+  @if $weight {
+    font-weight: $weight;
+  }
+
+  @if $height {
+    line-height: calc($height / $size);
+  }
+
+  @if $spacing {
+    letter-spacing: calc($spacing / $size * 1em);
+  }
+}

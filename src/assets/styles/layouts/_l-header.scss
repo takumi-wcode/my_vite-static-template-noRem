@@ -1,0 +1,9 @@
+@use "../global" as *;
+
+.l-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-index-header);
+  width: 100%;
+}
