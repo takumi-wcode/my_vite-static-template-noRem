@@ -14,7 +14,7 @@
 
 | 関数 | 定義 | 用途 |
 |------|------|------|
-| `rm($arg)` | `calc($arg / 16 * 1rem)` | カンプpx → rem（主力） |
+| `rm($arg)` | `calc($arg / 16 * 1rem)` | **font-size のみ** |
 | `vw($arg)` | `calc($arg / $pc-camp * 100vw)` | 1440px基準の直接vw（PC流体） |
 | `vw-sp($arg)` | `calc($arg / $sp-camp * 100vw)` | 390px基準の直接vw（SP流体） |
 | `px($arg)` | `calc($arg * 1px)` | px値をそのまま |
@@ -25,12 +25,22 @@
 
 `html { font-size: 100%; }` のため rem は常に 16px 固定。
 
-### 固定サイズ: `rm()`
+### font-size のみ: `rm()`
+
+`rm()` は **font-size にのみ使用**。余白・サイズには使わない。
 
 ```scss
-font-size: rm(32);       // = 2rem = 32px
-padding-block: rm(40);
-width: rm(200);
+font-size: rm(32);   // = 2rem = 32px
+```
+
+### サイズ・余白: `vw()` / `vw-sp()` / `cal-clamp()`
+
+font-size 以外のサイズ・余白は流体関数または `px()` を使う。
+
+```scss
+padding-block: vw(40);               // PC 流体
+gap: vw-sp(16);                      // SP 流体
+width: cal-clamp(200, 300);          // 範囲スケール
 ```
 
 ### 流体サイズ: `vw()` / `vw-sp()`
@@ -66,10 +76,12 @@ font-size: cal-clamp-pc(24, 40);      // 768〜1440px でスケール
 
 ```scss
 .p-section__title {
-  font-size: rm(32);
+  font-size: rm(32);        // font-size は rm() 可
+  padding-block: vw(40);    // 余白は vw() 等（rm() 禁止）
 
-  @include mq("sm") {   // SP
+  @include mq("sm") {
     font-size: rm(20);
+    padding-block: vw-sp(24);
   }
 }
 ```
@@ -89,10 +101,18 @@ font-size: cal-clamp-pc(24, 40);      // 768〜1440px でスケール
 
 | 対象 | 正 | 禁止 |
 |------|-----|------|
-| サイズ・余白・font-size | `rm()` / `vw()` / `cal-clamp()` | px直書き, rem直書き |
+| font-size | `rm()` / `vw()` / `cal-clamp()` | px直書き, rem直書き |
+| サイズ・余白・位置 | `vw()` / `vw-sp()` / `cal-clamp()` / `px()` | `rm()`, px直書き, rem直書き |
 | letter-spacing | `calc(Figmapx / font-sizepx * 1em)` | `rm()`, rem単位 |
 
 ```scss
+// font-size（rm() が使える唯一の場所）
+font-size: rm(32);
+
+// サイズ・余白（rm() 禁止）
+padding-block: vw(40);
+width: cal-clamp(200, 400);
+
 // letter-spacing 例（font-size 32px・Figma 6.4px）
 letter-spacing: calc(6.4 / 32 * 1em);
 ```
@@ -141,7 +161,7 @@ transition-duration: var(--duration);
 ## チェックリスト
 
 - [ ] `@use "global" as *;` のみ（`@import` なし）
-- [ ] サイズ・余白・font-size は `rm()` / `vw()` / `cal-clamp()` を使用（px直書き禁止）
+- [ ] font-size のみ `rm()` を使用。サイズ・余白は `vw()` / `cal-clamp()` 等を使用（px直書き禁止）
 - [ ] `letter-spacing` は `calc(〇 / △ * 1em)` のみ
 - [ ] BEM（`__` / `--`）を遵守
 - [ ] BEM ブロックはフラット、深いネスト禁止
