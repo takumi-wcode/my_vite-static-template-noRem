@@ -1,13 +1,25 @@
-# bluevision
+# CLAUDE.md
 
-Vite + Handlebars + SCSS の静的サイト開発テンプレート。
-リキッドレイアウト（html の font-size を vw 指定）を採用。
+Vite + Handlebars + SCSS の静的サイト開発テンプレート（**noRem 版**: `html { font-size: 100%; }` 固定。`rm()` は font-size 専用、流体サイズは `vw()` / `vw-sp()` / `cal-clamp()` で直接指定）。
+
+## 規約ファイルの構成
+
+詳細なコーディング規約は `.claude/rules/` に分割してあり、対象ファイルを扱うと自動でコンテキストに読み込まれる。
+
+| ファイル | 内容 | ロード条件 |
+| --- | --- | --- |
+| `rules/scss.md` | SCSS規約（単位・vw/cal-clamp・BEM・ネスト・mq・CSS変数） | `src/**/*.scss` を扱うとき |
+| `rules/html.md` | HTML/Handlebars規約（セマンティック・alt・パーシャル） | `src/**/*.html` を扱うとき |
+| `rules/components.md` | 共通/固有クラスの使い分け・既存一覧・c-accordion | components / layouts 配下を扱うとき |
+| `rules/git.md` | コミットメッセージ規約（日本語） | 常時 |
+
+規約の重複記述をこのファイルに追加しないこと（矛盾の温床になる）。規約変更は rules/ 側を編集する。
 
 ## コマンド
 
 ```bash
 yarn dev          # 開発サーバー起動（SCSS watch + Vite）
-yarn build        # プロダクションビルド（lint/prettier → rimraf dist → vite build）
+yarn build        # プロダクションビルド（納品時のみ。実装後に勝手に実行しない）
 yarn preview      # ビルド結果のプレビュー
 yarn format       # lint-fix + prettier-fix（手動整形）
 ```
@@ -25,7 +37,7 @@ yarn format       # lint-fix + prettier-fix（手動整形）
 src/
 ├── assets/
 │   ├── styles/
-│   │   ├── global/          # 変数・関数・mixin（@use "global" as *; で参照）
+│   │   ├── global/          # 変数・関数・mixin（@use "../global" as *; で参照）
 │   │   ├── foundation/      # リセット・ベーススタイル
 │   │   ├── layouts/         # l- プレフィックス
 │   │   ├── components/      # c- プレフィックス
@@ -50,126 +62,27 @@ src/
 3. **構築後、Figma のスクリーンショットと見た目を比較し、レイアウトの差異がないか確認する**
 4. 差異があれば修正する
 
+要素の並び順・位置は Figma のノード座標ではなく**スクリーンショットの見た目**を基準にする。
+
 ## Figma MCP ルール
 
 **Figma のデータ取得は必ずメインエージェント（このチャット）で直接行うこと。**
 
-- `get_figma_data` などの Figma MCP ツールは、`Agent` ツール（サブエージェント）に委譲しない
-- MCP ツールはメインエージェントのセッションにのみ接続されており、サブエージェントからは使用できない
-- Figma データ取得後、そのデータをサブエージェントに渡して処理させるのは OK
+- `get_figma_data` 等の Figma MCP ツールを `Agent` ツール（サブエージェント）に委譲しない（MCP はメインのみ接続。サブエージェントから呼ぶと REST フォールバックになり精度が落ちる）
+- 取得後のデータをサブエージェントに渡して処理させるのは OK
+- Figma の生 JSON は要約せずそのまま渡す（要約すると実装精度が落ちる）
+- データ取得はセクション単位（ノードID指定）で行い、一度に全取得しない
 
-### 正しいフロー
-
-```
-メインエージェント
-  ├── get_figma_data でデータ取得 ✅
-  └── 取得データを Agent ツールに引数として渡す（任意）
-```
-
-### エージェント分担フロー（コンテキスト最適化）
+### エージェント分担（コンテキスト最適化）
 
 ```
-Sonnet（メイン）
-  ├── get_figma_data        ← メインのみ（MCP接続はメインのみ）
-  ├── download_figma_images ← メインのみ（ディスク保存でコンテキスト節約）
-  ├── Haiku（Explore）→ 既存コード調査（Glob/Grep のみ・高推論不要）
+メイン
+  ├── get_figma_data / download_figma_images ← メインのみ
+  ├── Haiku（Explore）→ 既存コード調査（Glob/Grep のみ）
   └── Sonnet（general-purpose）→ コード生成（生JSON + 調査結果を渡す）
 ```
 
-- Figma の生 JSON は要約せずそのままサブエージェントに渡す（要約すると実装精度が落ちるため）
-- Figma データ取得はセクション単位（ノードID指定）で行い、一度に全取得しない
+## 開発環境
 
-### やってはいけないこと
-
-```
-Agent ツール内で get_figma_data を呼ぼうとする ❌
-→ MCP に接続できず REST API フォールバックになる
-```
-
-- `position: absolute` は原則禁止。Flexbox / Grid で実装する
-- 要素の並び順・位置は Figma のノード座標ではなく**スクリーンショットの見た目**を基準にする
-
-## コーディング規約
-
-@.claude/rules.md
-
-### 共通コンポーネントとページ固有クラスの使い分け
-
-共通コンポーネント（`c-` / `l-`）は**見た目のみ**を定義し、余白（margin 等）は持たせない。
-ページ固有の余白・配置は、**同じ要素**にページ固有クラス（`p-`）を併記して制御する。ラッパーで囲んで分離しない。
-
-```html
-<!-- GOOD: 同じ要素に共通クラス + 固有クラス -->
-<div class="c-card p-top__card">
-
-<!-- BAD: ラッパーで囲んで分離 -->
-<div class="p-top__card-wrapper">
-  <div class="c-card">
-</div>
-```
-
-## CSS 変数一覧（`_variables.scss` 定義）
-
-### カラー
-
-- `--color-white`: #fff
-- `--color-black`: #000
-- `--color-gray`: #f0f0f0
-- `--color-border-gray`: #aaaaaf
-- `--color-accent`: #408f95
-- `--color-primary`: #234f5e
-- `--color-secondary`: #00f
-- `--color-orange`: #de8430
-
-### フォントウェイト
-
-- `--fw-light`: 300
-- `--fw-regular`: 400
-- `--fw-medium`: 500
-- `--fw-bold`: 700
-
-### レイアウト
-
-- `--inner`: min(1080px, 100%)（PC）
-- `--inner-sp`: min(500px, 100%)（SP）
-- `--padding-inner`: 20px
-
-### トランジション
-
-- `--duration`: 0.3s
-
-## 既存コンポーネント
-
-新規作成前に既存を確認し、再利用すること。
-
-### Handlebars パーシャル（`src/components/`）
-
-| ファイル | 用途 |
-|---------|------|
-| `head.html` | `<head>` タグ共通 |
-| `p-header.html` | ヘッダー |
-| `p-footer.html` | フッター |
-| `p-mv.html` | メインビジュアル |
-
-### SCSS コンポーネント（`src/assets/styles/components/`）
-
-| クラス名 | ファイル | 用途 |
-|---------|----------|------|
-| `.c-button` | `_c-button.scss` | ボタン |
-| `.c-card` | `_c-card.scss` | カード |
-| `.c-section-title` | `_c-section-title.scss` | セクションタイトル |
-| `.c-image-text` | `_c-image-text.scss` | 画像＋テキスト |
-| `.c-accordion` | `_c-accordion.scss` | アコーディオン |
-| `.c-triangle` | `_c-triangle.scss` | 三角形装飾 |
-
-### SCSS レイアウト（`src/assets/styles/layouts/`）
-
-| クラス名 | ファイル | 用途 |
-|---------|----------|------|
-| `.l-inner` | `_l-inner.scss` | コンテンツ幅制限 |
-| `.l-header` | `_l-header.scss` | ヘッダーレイアウト |
-| `.l-contact` | `_l-contact.scss` | お問い合わせレイアウト |
-
-## 自動更新ルール
-
-共通コンポーネント新規作成時 → 「既存コンポーネント」テーブルに追記
+- SCSS・JS 編集後の**ビルドは不要**（開発サーバーが即時反映）
+- プロパティ順の整形は `yarn stylelint --fix`
