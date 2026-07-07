@@ -15,6 +15,10 @@ Vite + Handlebars + SCSS の静的サイト開発テンプレート（**noRem �
 
 規約の重複記述をこのファイルに追加しないこと（矛盾の温床になる）。規約変更は rules/ 側を編集する。
 
+## プロジェクト開始
+
+新規プロジェクトの立ち上げは `/start-project` を実行（`.claude/commands/start-project.md` のフローを自律実行）。
+
 ## コマンド
 
 ```bash
