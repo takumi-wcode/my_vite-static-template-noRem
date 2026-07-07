@@ -34,7 +34,7 @@
 | コピーライトの年が自動更新 | JS での動的出力か（固定数値は ❌。静的サイトで固定にする方針なら ➖ と報告） |
 | 共通パーツがパーシャル化されている | head / header / footer が `src/components/` 参照になっているか（直書きコピーは ❌） |
 
-### ブラウザ検証（Chrome MCP / Playwright 等が使える場合のみ。無ければ ⚠️ で報告）
+### ブラウザ検証（**Playwright MCP を使用**。Chrome 拡張は使わない。未導入なら ⚠️ で報告し導入コマンド `claude mcp add playwright -s user -- npx @playwright/mcp@latest` を案内）
 
 - 全ページ・幅 360px / 768px / 1440px で `document.documentElement.scrollWidth > window.innerWidth` → 不要な横スクロール検出
 - スクリーンショットを撮り、崩れ・画像アスペクト比・テキスト省略（line-clamp）は ⚠️ として画像付きで報告

@@ -28,11 +28,18 @@
   - ボックス: padding / gap / border-radius / background / width・height（固定要素のみ）
   - 並び順・要素構成（スクリーンショットの見た目基準。ノード座標は使わない）
 
-### 実装側（Chrome MCP / Playwright 等。無ければその旨報告して Phase 2 はコード検証のみ）
+### 実装側（**Playwright MCP を使用**。Chrome 拡張（Claude in Chrome）は使わない）
 
-- ビューポートを **PC=カンプ幅 / SP=SPカンプ幅** に設定して対象ページを開く
-- 対象要素ごとに `getComputedStyle` で上記と同じプロパティを取得
-- 同条件でスクリーンショットを保存
+ブラウザ検証は必ず Playwright MCP で行う。Chrome 拡張はビューポート精度が足りず失敗するため使用しない。
+Playwright MCP が未導入の場合はブラウザ検証を中断し、ユーザーに導入コマンドを伝える:
+`claude mcp add playwright -s user -- npx @playwright/mcp@latest`
+
+手順:
+
+1. `browser_navigate` で対象ページを開く
+2. `browser_resize` でビューポートを **PC=カンプ幅 / SP=SPカンプ幅** に設定（例: 1440x900 / 390x844）
+3. `browser_evaluate` で対象要素ごとに `getComputedStyle` から上記と同じプロパティを取得（複数要素は1回の evaluate でまとめて取得し JSON で返す）
+4. `browser_take_screenshot`（fullPage）で同条件のスクリーンショットを保存
 
 ## Phase 2: 突合
 
