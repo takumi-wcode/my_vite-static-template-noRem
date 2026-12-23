@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "breakpoints" as *;
 @use "variables" as *;
 
 // Z-index管理
@@ -15,7 +16,7 @@
   @if $size {
     font-size: max(calc($size / 16 * 1rem), calc($size * 0.8px));
 
-    @include mq(sp) {
+    @include mq("sm") {
       font-size: calc($size / 16 * 1rem);
     }
   }

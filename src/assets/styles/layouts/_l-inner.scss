@@ -5,7 +5,7 @@
   padding-inline: var(--padding-inner);
   margin-inline: auto;
 
-  @include mq("md") {
+  @include mq("sm") {
     max-width: calc(var(--inner) + var(--padding-inner) * 2);
   }
 }

@@ -47,7 +47,7 @@ font-size: cal-clamp-pc(24, 40); // 768〜1440px でスケール
 
 // サイズ・余白（rm() 禁止）
 padding-block: vw(40);
-gap: vw-sp(16);                 // SP 流体（390pxカンプ基準）
+row-gap: vw-sp(16);             // SP 流体（390pxカンプ基準）
 width: cal-clamp(200, 400);
 
 // letter-spacing（font-size 32px・Figma 6.4px）
@@ -83,7 +83,7 @@ letter-spacing: calc(6.4 / 32 * 1em);
 ## ファイル
 
 - 先頭は `@use "../global" as *;` の1行のみ（`@import` 禁止）
-- 新規ファイルは対応する `_index.scss` に `@use "ファイル名";` を追加（またはワイルドカード対象ディレクトリに配置）
+- 新規ファイルは `layouts` / `components` / `projects` / `utilities` に置けば `style.scss` の glob で自動読み込みされる（`_index.scss` への追記が要るのは `global` / `foundation` のみ）
 - プレフィックス: `p-`（projects）/ `c-`（components）/ `l-`（layouts）/ `u-`（utilities）
 
 ## BEM・命名
@@ -146,4 +146,4 @@ CSS 変数一覧（`src/assets/styles/global/_variables.scss`）:
 - [ ] BEM ブロックはトップレベルにフラット、`&__` / `&--` ネストなし
 - [ ] メディアクエリは各ブロック末尾に `@include mq("sm")` 等
 - [ ] 色・フォントは `var(--...)`、z-index は `@include layer()`
-- [ ] 新規ファイルを対応 `_index.scss` またはワイルドカード対象ディレクトリに追加済み
+- [ ] 新規ファイルを glob 対象ディレクトリに配置済み

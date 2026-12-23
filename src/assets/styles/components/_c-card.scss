@@ -55,7 +55,7 @@
   color: var(--color-text);
 }
 
-@include mq(md) {
+@include mq("sm") {
   .c-card__title {
     font-size: calc(24 * var(--to-rem));
   }
@@ -68,7 +68,7 @@
   color: var(--color-text-secondary);
 }
 
-@include mq(md) {
+@include mq("sm") {
   .c-card__text {
     font-size: calc(16 * var(--to-rem));
   }

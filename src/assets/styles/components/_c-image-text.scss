@@ -9,7 +9,7 @@
   row-gap: calc(24 * var(--to-rem));
   align-items: center;
 
-  @include mq(md) {
+  @include mq("sm") {
     grid-template: "image gutter text margin" auto / calc(600 / 1440 * 100%) calc(16 * var(--to-rem)) 1fr max(
         calc((100% - var(--inner)) / 2),
         calc(32 * var(--to-rem))
@@ -18,7 +18,7 @@
 }
 
 .c-image-text.c-image-text--reverse {
-  @include mq(md) {
+  @include mq("sm") {
     grid-template: "margin text gutter image" auto / max(calc((100% - var(--inner)) / 2), calc(32 * var(--to-rem))) 1fr calc(16 * var(--to-rem)) calc(
         600 / 1440 * 100%
       );
@@ -26,13 +26,13 @@
 }
 
 .c-image-text.c-image-text--overlap {
-  @include mq(md) {
+  @include mq("sm") {
     grid-template: "image text margin" auto / calc(600 / 1440 * 100%) 1fr max(calc((100% - var(--inner)) / 2), calc(32 * var(--to-rem)));
   }
 }
 
 .c-image-text.c-image-text--overlap.c-image-text--reverse {
-  @include mq(md) {
+  @include mq("sm") {
     grid-template: "margin text image" auto / max(calc((100% - var(--inner)) / 2), calc(32 * var(--to-rem))) 1fr calc(600 / 1440 * 100%);
   }
 }
@@ -53,7 +53,7 @@
   padding: var(--padding-inner);
   margin-inline: auto;
 
-  @include mq(md) {
+  @include mq("sm") {
     max-width: none;
     padding-inline: revert;
     margin-inline: 0;
@@ -64,14 +64,14 @@
   padding: var(--padding-inner);
   background: var(--color-white);
 
-  @include mq(md) {
+  @include mq("sm") {
     padding: calc(20 * var(--to-rem)) 0 calc(20 * var(--to-rem)) calc(20 * var(--to-rem));
     margin-left: calc(-100 * var(--to-rem));
   }
 }
 
 .c-image-text.c-image-text--overlap.c-image-text--reverse .c-image-text__text {
-  @include mq(md) {
+  @include mq("sm") {
     padding: calc(20 * var(--to-rem)) calc(20 * var(--to-rem)) calc(20 * var(--to-rem)) 0;
     margin-right: calc(-100 * var(--to-rem));
     margin-left: auto;
