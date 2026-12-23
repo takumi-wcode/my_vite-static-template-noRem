@@ -24,6 +24,7 @@
     "dev": "concurrently \"yarn watch:scss\" \"vite --host\"",
     "watch:scss": "node bin/watch-scss-globs.js",
     "design:overlay": "node bin/design-overlay.js",
+    "xd:outline": "node bin/xd-outline.js",
     "build": "yarn format && rimraf dist && vite build",
     "preview": "vite preview",
     "format": "yarn run _lint-fix && yarn run _prettier-fix",

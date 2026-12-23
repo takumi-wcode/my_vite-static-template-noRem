@@ -10,6 +10,14 @@
 - Figma データ取得はメインエージェントが直接行う（CLAUDE.md の Figma MCP ルールに従う。サブエージェント委譲禁止）
 - 数値比較は **カンプ幅と同じビューポート幅**で行う（この条件なら Figma の px と computed style の px が原則一致する。丸め誤差 ±1px は合格）
 
+## XD カンプの場合
+
+以下の「Figma」は XD の書き出しデータに読み替える。
+
+- Figma URL → 書き出しフォルダと対象アートボード
+- `get_figma_data` の値 → `yarn xd:outline` の値（換算と、JSON に出ない情報の扱いは `/xd-code` を参照。letter-spacing は `calc(AV値 / 1000 * 1em)` と一致すれば合格）
+- スクリーンショット → 書き出しの PNG（ページ全体の画像なので、実装側も fullPage で撮る）
+
 ## Phase 0: 情報収集（1回のメッセージでまとめて質問）
 
 1. 対象ページ/セクション（複数可）
