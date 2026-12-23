@@ -46,3 +46,6 @@ dist-ssr
 .cursor/
 .serena/
 _
+
+# デザイン重ね合わせ比較の出力（yarn design:overlay）
+.design-check/
